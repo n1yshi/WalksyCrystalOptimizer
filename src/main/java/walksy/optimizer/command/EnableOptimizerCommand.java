@@ -1,10 +1,9 @@
 package walksy.optimizer.command;
 
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.hud.ChatHud;
-import net.minecraft.text.Text;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 
 
 
@@ -14,7 +13,7 @@ public class EnableOptimizerCommand {
 
     public void initializeToggleCommands() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-                dispatcher.register(ClientCommandManager.literal("walksyfastcrystal").executes(context -> {
+                dispatcher.register(ClientCommands.literal("walksyfastcrystal").executes(context -> {
                     if (fastCrystal) {
                         fastCrystal = false;
                         displayMessage("Walksy's Fast crystals disabled!");
@@ -32,15 +31,13 @@ public class EnableOptimizerCommand {
         // Make sure that they are in game.
         if (!inGame()) return;
 
-        MinecraftClient client = MinecraftClient.getInstance();
-        ChatHud chatHud = client.inGameHud.getChatHud();
-
-        chatHud.addMessage(Text.of(message));
+        Minecraft client = Minecraft.getInstance();
+        client.gui.chatListener().handleSystemMessage(Component.literal(message), false);
     }
 
 
     public static Boolean inGame() {
-        MinecraftClient client = MinecraftClient.getInstance();
-        return client.player != null && client.getNetworkHandler() != null;
+        Minecraft client = Minecraft.getInstance();
+        return client.player != null && client.getConnection() != null;
     }
 }

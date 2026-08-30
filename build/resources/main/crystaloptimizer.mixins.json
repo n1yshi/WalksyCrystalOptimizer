@@ -4,9 +4,7 @@
   "compatibilityLevel": "JAVA_8",
   "client": [
     "ClientPlayerEntityMixin",
-    "EndCrystalItemMixin",
-    "ItemStackMixin",
-    "MinecraftClientMixin"
+    "EndCrystalItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1
